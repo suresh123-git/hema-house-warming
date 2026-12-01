@@ -5,8 +5,6 @@ import {
   CalendarDays,
   MapPin,
   HeartHandshake,
-  Volume2,
-  VolumeX,
   RotateCcw,
 } from 'lucide-react';
 import type { Language } from '../data/invitation';
@@ -16,8 +14,6 @@ import { LotusCrest } from './TempleMotifs';
 interface FloatingDockNavProps {
   currentLang: Language;
   onLanguageChange: (lang: Language) => void;
-  isPlayingAudio: boolean;
-  onToggleAudio: () => void;
   onReplayEntrance: () => void;
 }
 
@@ -26,8 +22,6 @@ type SectionKey = 'hero' | 'journey' | 'schedule' | 'venue' | 'blessings';
 export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
   currentLang,
   onLanguageChange,
-  isPlayingAudio,
-  onToggleAudio,
   onReplayEntrance,
 }) => {
   const navCopy = invitationContent[currentLang].nav;
@@ -72,7 +66,7 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
 
   return (
     <>
-      {/* Top Floating Corner Controls (No full-width sticky navbar!) */}
+      {/* Top Floating Corner Controls */}
       <div className="fixed top-4 inset-x-4 z-40 flex items-center justify-between pointer-events-none">
         {/* Top-Left Minimal Family Crest */}
         <button
@@ -90,7 +84,7 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
           </span>
         </button>
 
-        {/* Top-Right Language + Flute Audio + Replay Utility Capsule */}
+        {/* Top-Right Language + Replay Utility Capsule */}
         <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 px-2 py-1.5 rounded-full bg-[#0B242B]/80 backdrop-blur-md border border-[#D8B467]/40 shadow-lg">
           {/* 2-Language Segmented Pill: EN | తెలుగు */}
           <div className="flex items-center bg-[#07181D]/90 p-0.5 rounded-full border border-[#D8B467]/25">
@@ -114,21 +108,6 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
               </button>
             ))}
           </div>
-
-          {/* Audio Play / Mute Button */}
-          <button
-            type="button"
-            onClick={onToggleAudio}
-            title={isPlayingAudio ? navCopy.musicOn : navCopy.musicOff}
-            aria-label={isPlayingAudio ? navCopy.musicOn : navCopy.musicOff}
-            className={`cursor-pointer p-2 rounded-full transition-colors ${
-              isPlayingAudio
-                ? 'bg-[#D98B28] text-[#0B242B]'
-                : 'text-[#E8C574] hover:bg-[#123640]'
-            }`}
-          >
-            {isPlayingAudio ? <Volume2 size={15} /> : <VolumeX size={15} />}
-          </button>
 
           {/* Replay Entrance Button */}
           <button

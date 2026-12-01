@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import type { Language } from './data/invitation';
-import { EVENT_CONFIG, invitationContent } from './data/invitation';
+import { invitationContent } from './data/invitation';
 import { JaliEntranceScreen } from './components/JaliEntranceScreen';
 import { FloatingDockNav } from './components/FloatingDockNav';
 import { GoldenEmbersEffect } from './components/GoldenEmbersEffect';
@@ -14,52 +14,14 @@ import { CourtyardFooter } from './components/CourtyardFooter';
 export const App: React.FC = () => {
   const [currentLang, setCurrentLang] = useState<Language>('en');
   const [isUnveiled, setIsUnveiled] = useState<boolean>(false);
-  const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     document.documentElement.lang = currentLang;
     document.title = invitationContent[currentLang].metaTitle;
   }, [currentLang]);
 
-  useEffect(() => {
-    const audio = new Audio(EVENT_CONFIG.audioSrc);
-    audio.loop = true;
-    audio.volume = 0.25;
-    audioRef.current = audio;
-
-    return () => {
-      audio.pause();
-      audioRef.current = null;
-    };
-  }, []);
-
-  const handleToggleAudio = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (isPlayingAudio) {
-      audio.pause();
-      setIsPlayingAudio(false);
-    } else {
-      try {
-        await audio.play();
-        setIsPlayingAudio(true);
-      } catch {
-        setIsPlayingAudio(false);
-      }
-    }
-  };
-
   const handleUnveil = () => {
     setIsUnveiled(true);
-    const audio = audioRef.current;
-    if (audio && !isPlayingAudio) {
-      audio
-        .play()
-        .then(() => setIsPlayingAudio(true))
-        .catch(() => setIsPlayingAudio(false));
-    }
   };
 
   const handleReplayEntrance = () => {
@@ -69,7 +31,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#0B242B] text-[#17282E] flex flex-col relative">
-      {/* Screen 1: Interactive Diya Ignition & Sliding Brass Jali Entrance */}
+      {/* Screen 1: Interactive Diya Ignition & 3D Swinging Brass Jali Doors */}
       <JaliEntranceScreen
         currentLang={currentLang}
         onLanguageChange={setCurrentLang}
@@ -89,8 +51,6 @@ export const App: React.FC = () => {
           <FloatingDockNav
             currentLang={currentLang}
             onLanguageChange={setCurrentLang}
-            isPlayingAudio={isPlayingAudio}
-            onToggleAudio={handleToggleAudio}
             onReplayEntrance={handleReplayEntrance}
           />
         )}

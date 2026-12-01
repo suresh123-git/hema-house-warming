@@ -12,7 +12,7 @@ interface JaliEntranceScreenProps {
 }
 
 /**
- * Interactive Brass Diya + Sliding Jali Lattice Screen Reveal
+ * Interactive Brass Diya + 3D Swinging Jali Lattice Door Reveal
  */
 export const JaliEntranceScreen: React.FC<JaliEntranceScreenProps> = ({
   currentLang,
@@ -22,35 +22,35 @@ export const JaliEntranceScreen: React.FC<JaliEntranceScreenProps> = ({
 }) => {
   const copy = invitationContent[currentLang].entrance;
   const [lampLit, setLampLit] = useState(false);
-  const [screensParted, setScreensParted] = useState(false);
+  const [doorsSwung, setDoorsSwung] = useState(false);
   const [unmounted, setUnmounted] = useState(false);
 
   useEffect(() => {
     if (!isOpen) {
       setLampLit(false);
-      setScreensParted(false);
+      setDoorsSwung(false);
       setUnmounted(false);
-    } else if (!lampLit && !screensParted) {
+    } else if (!lampLit && !doorsSwung) {
       setUnmounted(true);
     }
-  }, [isOpen, lampLit, screensParted]);
+  }, [isOpen, lampLit, doorsSwung]);
 
   const handleIgniteAndEnter = useCallback(() => {
-    if (lampLit || screensParted) return;
+    if (lampLit || doorsSwung) return;
     setLampLit(true);
 
     setTimeout(() => {
-      setScreensParted(true);
-    }, 450);
+      setDoorsSwung(true);
+    }, 350);
 
     setTimeout(() => {
       onUnveil();
-    }, 1250);
+    }, 1550);
 
     setTimeout(() => {
       setUnmounted(true);
-    }, 1900);
-  }, [lampLit, screensParted, onUnveil]);
+    }, 2200);
+  }, [lampLit, doorsSwung, onUnveil]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -73,44 +73,94 @@ export const JaliEntranceScreen: React.FC<JaliEntranceScreenProps> = ({
       aria-modal="true"
       aria-label="Gruha Pravesham Invitation Entrance"
       className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#07181D] text-[#FAF7F0] transition-opacity duration-700 ${
-        screensParted ? 'pointer-events-none opacity-0' : 'opacity-100'
+        doorsSwung ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
+      style={{
+        transitionDelay: doorsSwung ? '950ms' : '0ms',
+      }}
     >
-      {/* Underlying golden courtyard glow revealed as Jali panels slide apart */}
+      {/* Warm golden threshold glow revealed behind the swinging Jali doors */}
       <div
-        className="absolute inset-0 transition-transform duration-1000 ease-out"
+        className="absolute inset-0 transition-all duration-1000 ease-out"
         style={{
-          background:
-            'radial-gradient(circle at 50% 45%, rgba(217, 139, 40, 0.35) 0%, rgba(18, 54, 64, 0.9) 48%, #07181D 100%)',
-          transform: screensParted ? 'scale(1.12)' : 'scale(1)',
+          background: doorsSwung
+            ? 'radial-gradient(circle at 50% 48%, rgba(248, 208, 130, 0.72) 0%, rgba(217, 139, 40, 0.42) 38%, rgba(18, 54, 64, 0.92) 72%, #07181D 100%)'
+            : 'radial-gradient(circle at 50% 48%, rgba(217, 139, 40, 0.25) 0%, rgba(18, 54, 64, 0.85) 52%, #07181D 100%)',
+          transform: doorsSwung ? 'scale(1.15)' : 'scale(1)',
         }}
       />
 
-      {/* Left Sliding Carved Brass & Peacock Jali Panel */}
+      {/* Vertical light beam streaming through the parting door seam */}
       <div
-        className="absolute inset-y-0 left-0 w-1/2 bg-[#0B242B] jali-grid-bg border-r-2 border-[#D8B467]/50 shadow-[inset_-30px_0_60px_rgba(0,0,0,0.65)] transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-24 sm:w-48 blur-2xl transition-all duration-1000"
         style={{
-          transform: screensParted ? 'translateX(-102%)' : 'translateX(0)',
+          background:
+            'linear-gradient(180deg, rgba(255,243,176,0.2) 0%, rgba(248,208,130,0.85) 50%, rgba(255,243,176,0.2) 100%)',
+          opacity: doorsSwung ? 0.95 : 0,
+          transform: doorsSwung ? 'scaleX(2.4)' : 'scaleX(0.2)',
         }}
-      >
-        {/* Decorative vertical gold arch border */}
-        <div className="absolute inset-y-6 right-4 w-3 border-r border-l border-[#D8B467]/25 hidden sm:block" />
-      </div>
+      />
 
-      {/* Right Sliding Carved Brass & Peacock Jali Panel */}
+      {/* 3D Perspective Stage for Double Swinging Jali Doors */}
       <div
-        className="absolute inset-y-0 right-0 w-1/2 bg-[#0B242B] jali-grid-bg border-l-2 border-[#D8B467]/50 shadow-[inset_30px_0_60px_rgba(0,0,0,0.65)] transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        className="absolute inset-0 flex"
         style={{
-          transform: screensParted ? 'translateX(102%)' : 'translateX(0)',
+          perspective: '1500px',
+          perspectiveOrigin: '50% 50%',
+          transformStyle: 'preserve-3d',
         }}
       >
-        <div className="absolute inset-y-6 left-4 w-3 border-r border-l border-[#D8B467]/25 hidden sm:block" />
+        {/* LEFT 3D SWINGING JALI DOOR */}
+        <div
+          className="relative w-1/2 h-full bg-[#0B242B] jali-grid-bg border-r-2 border-[#D8B467]/70"
+          style={{
+            transformOrigin: 'left center',
+            transformStyle: 'preserve-3d',
+            transform: doorsSwung ? 'rotateY(-108deg) translateZ(8px)' : 'rotateY(0deg)',
+            transition: 'transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.45s ease',
+            boxShadow: doorsSwung
+              ? '-24px 0 55px rgba(0, 0, 0, 0.75)'
+              : 'inset -30px 0 60px rgba(0, 0, 0, 0.55)',
+          }}
+        >
+          {/* Carved Brass Vertical Frame & Door Pull */}
+          <div className="absolute inset-y-6 right-3 sm:right-5 w-2.5 sm:w-3.5 border-x border-[#D8B467]/35" />
+          <div className="hidden sm:flex absolute right-7 top-1/2 -translate-y-1/2 w-3 h-16 rounded-full border border-[#D8B467]/70 bg-gradient-to-b from-[#E8C574] via-[#D8B467] to-[#8D6C2A] shadow-md" />
+          {/* Door shadow shading as it swings */}
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 to-transparent transition-opacity duration-1000"
+            style={{ opacity: doorsSwung ? 0.75 : 0 }}
+          />
+        </div>
+
+        {/* RIGHT 3D SWINGING JALI DOOR */}
+        <div
+          className="relative w-1/2 h-full bg-[#0B242B] jali-grid-bg border-l-2 border-[#D8B467]/70"
+          style={{
+            transformOrigin: 'right center',
+            transformStyle: 'preserve-3d',
+            transform: doorsSwung ? 'rotateY(108deg) translateZ(8px)' : 'rotateY(0deg)',
+            transition: 'transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.45s ease',
+            boxShadow: doorsSwung
+              ? '24px 0 55px rgba(0, 0, 0, 0.75)'
+              : 'inset 30px 0 60px rgba(0, 0, 0, 0.55)',
+          }}
+        >
+          {/* Carved Brass Vertical Frame & Door Pull */}
+          <div className="absolute inset-y-6 left-3 sm:left-5 w-2.5 sm:w-3.5 border-x border-[#D8B467]/35" />
+          <div className="hidden sm:flex absolute left-7 top-1/2 -translate-y-1/2 w-3 h-16 rounded-full border border-[#D8B467]/70 bg-gradient-to-b from-[#E8C574] via-[#D8B467] to-[#8D6C2A] shadow-md" />
+          {/* Door shadow shading as it swings */}
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/55 to-transparent transition-opacity duration-1000"
+            style={{ opacity: doorsSwung ? 0.75 : 0 }}
+          />
+        </div>
       </div>
 
       {/* Top Language Pill on Entrance */}
       <div
         className={`absolute top-5 right-5 z-30 flex items-center bg-[#07181D]/85 backdrop-blur-md p-1 rounded-full border border-[#D8B467]/40 transition-opacity duration-300 ${
-          lampLit ? 'opacity-0' : 'opacity-100'
+          lampLit ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       >
         {(
@@ -137,7 +187,7 @@ export const JaliEntranceScreen: React.FC<JaliEntranceScreenProps> = ({
       {/* Center Scalloped Archway Medallion */}
       <div
         className={`relative z-20 mx-4 w-full max-w-lg rounded-t-[14rem] rounded-b-3xl bg-gradient-to-b from-[#123640]/95 via-[#0E2B33]/95 to-[#091D23]/98 border border-[#D8B467]/55 px-6 sm:px-10 pt-10 pb-9 text-center shadow-[0_24px_80px_rgba(0,0,0,0.75)] transition-all duration-500 ${
-          screensParted ? 'scale-95 opacity-0' : 'scale-100 opacity-100'
+          doorsSwung ? 'scale-90 opacity-0 pointer-events-none' : 'scale-100 opacity-100'
         }`}
       >
         {/* Inner hairline gold arch border */}

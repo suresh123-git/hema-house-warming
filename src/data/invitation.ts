@@ -34,8 +34,6 @@ export interface InvitationLocaleContent {
     schedule: string;
     venue: string;
     blessings: string;
-    musicOn: string;
-    musicOff: string;
     replay: string;
   };
   hero: {
@@ -115,7 +113,6 @@ export const EVENT_CONFIG = {
   endIsoDateTime: '2026-12-04T16:00:00+05:30',
   coordinates: '17.816892, 83.251194',
   mapsUrl: 'https://maps.google.com/?q=17.816892,83.251194&entry=gps&g_st=aw',
-  audioSrc: '/assets/audio/flute-ambiance.mp3',
 };
 
 export const invitationContent: Record<Language, InvitationLocaleContent> = {
@@ -137,8 +134,6 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       schedule: 'Schedule',
       venue: 'Location',
       blessings: 'Blessings',
-      musicOn: 'Mute Flute',
-      musicOff: 'Play Flute',
       replay: 'Replay Entrance',
     },
     hero: {
@@ -281,8 +276,6 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       schedule: 'కార్యక్రమం',
       venue: 'వేదిక',
       blessings: 'ఆశీస్సులు',
-      musicOn: 'సంగీతం ఆపండి',
-      musicOff: 'వేణుగానం',
       replay: 'మళ్ళీ చూడండి',
     },
     hero: {
