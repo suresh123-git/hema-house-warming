@@ -16,12 +16,12 @@ function downloadCalendarInvite() {
     'PRODID:-//Sabhapathi Family//Gruha Pravesam//EN',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    'UID:sabhapathi-gruha-pravesam-20261204@hema-house-warming',
+    'UID:sabhapathi-gruha-pravesam-20261204@kalavathi-house-warming',
     'DTSTAMP:20261201T000000Z',
-    'DTSTART:20261204T073000Z',
+    'DTSTART:20261204T044200Z',
     'DTEND:20261204T103000Z',
-    'SUMMARY:Sabhapathi Family House Warming Invitation (Kalavathi & Hemalatha)',
-    'DESCRIPTION:Warmly invited by Sabhapathi Kalavathi & daughter Sabhapathi Hemalatha. Festive Lunch at 1:00 PM IST.',
+    'SUMMARY:Sabhapathi Family House Warming Invitation (Sabhapathi Kalavathi)',
+    'DESCRIPTION:Warmly invited by Sabhapathi Kalavathi. Muhurtham at 10:12 AM IST and Festive Lunch at 1:00 PM IST.',
     `LOCATION:Sabhapathi Residence, Visakhapatnam (${EVENT_CONFIG.coordinates})`,
     `URL:${EVENT_CONFIG.mapsUrl}`,
     'END:VEVENT',
@@ -193,9 +193,9 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang, t
             className="lg:col-span-5 flex flex-col gap-5"
           >
             {/* Quick Highlight Pill Grid */}
-            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-3">
               <div
-                className={`rounded-2xl border p-4 text-center shadow-xs ${
+                className={`rounded-2xl border p-3.5 text-center shadow-xs ${
                   isDark
                     ? 'bg-[#FAF7F0] border-[#D8B467]/45'
                     : 'bg-[#FCFBF8] border-[#C69749]/45'
@@ -204,7 +204,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang, t
                 <p
                   className={`${
                     isTe ? 'font-te-sans' : 'font-ui'
-                  } text-[11px] uppercase tracking-widest font-bold ${
+                  } text-[10px] uppercase tracking-widest font-bold ${
                     isDark ? 'text-[#A8384B]' : 'text-[#B85364]'
                   }`}
                 >
@@ -212,14 +212,38 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang, t
                 </p>
                 <p
                   className={`${
-                    isTe ? 'font-te-serif text-base sm:text-lg' : 'font-editorial text-base sm:text-lg'
+                    isTe ? 'font-te-serif text-sm sm:text-base' : 'font-editorial text-sm sm:text-base'
                   } font-semibold mt-1 ${isDark ? 'text-[#0B242B]' : 'text-[#1F4239]'}`}
                 >
                   {copy.dateValue}
                 </p>
               </div>
               <div
-                className={`rounded-2xl border p-4 text-center shadow-xs ${
+                className={`rounded-2xl border p-3.5 text-center shadow-xs ${
+                  isDark
+                    ? 'bg-[#0B242B] border-[#D8B467]/65 text-[#FAF7F0]'
+                    : 'bg-[#244940] border-[#C69749] text-[#FCFBF8]'
+                }`}
+              >
+                <p
+                  className={`${
+                    isTe ? 'font-te-sans' : 'font-ui'
+                  } text-[10px] uppercase tracking-widest font-bold ${
+                    isDark ? 'text-[#E8C574]' : 'text-[#DFB96E]'
+                  }`}
+                >
+                  {copy.muhurthamLabel}
+                </p>
+                <p
+                  className={`${
+                    isTe ? 'font-te-serif text-sm sm:text-base' : 'font-editorial text-sm sm:text-base'
+                  } font-semibold mt-1 text-[#FCFBF8]`}
+                >
+                  {copy.muhurthamValue}
+                </p>
+              </div>
+              <div
+                className={`rounded-2xl border p-3.5 text-center shadow-xs ${
                   isDark
                     ? 'bg-[#123640] border-[#D8B467]/60 text-[#FAF7F0]'
                     : 'bg-[#EAF1EC] border-[#C69749]/60 text-[#1F4239]'
@@ -228,7 +252,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang, t
                 <p
                   className={`${
                     isTe ? 'font-te-sans' : 'font-ui'
-                  } text-[11px] uppercase tracking-widest font-bold ${
+                  } text-[10px] uppercase tracking-widest font-bold ${
                     isDark ? 'text-[#E8C574]' : 'text-[#2E5B4F]'
                   }`}
                 >
@@ -236,7 +260,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang, t
                 </p>
                 <p
                   className={`${
-                    isTe ? 'font-te-serif text-base sm:text-lg' : 'font-editorial text-base sm:text-lg'
+                    isTe ? 'font-te-serif text-sm sm:text-base' : 'font-editorial text-sm sm:text-base'
                   } font-semibold mt-1 ${isDark ? 'text-[#FAF7F0]' : 'text-[#1F4239]'}`}
                 >
                   {copy.lunchValue}

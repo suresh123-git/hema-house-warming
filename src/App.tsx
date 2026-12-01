@@ -16,7 +16,7 @@ export const App: React.FC = () => {
   const [currentLang, setCurrentLang] = useState<Language>('en');
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
-      const saved = window.localStorage.getItem('hema-theme');
+      const saved = window.localStorage.getItem('kalavathi-theme');
       return saved === 'dark' ? 'dark' : 'light';
     } catch {
       return 'light';
@@ -38,7 +38,7 @@ export const App: React.FC = () => {
       metaTheme.setAttribute('content', theme === 'dark' ? '#0B242B' : '#EAF1EC');
     }
     try {
-      window.localStorage.setItem('hema-theme', theme);
+      window.localStorage.setItem('kalavathi-theme', theme);
     } catch {
       // ignore storage restrictions
     }

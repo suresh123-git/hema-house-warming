@@ -382,6 +382,15 @@ export const JaliEntranceScreen: React.FC<JaliEntranceScreenProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lampLit, handleIgniteAndEnter]);
 
+  // Automatically open the entrance doors after 1 second if the visitor hasn't clicked
+  useEffect(() => {
+    if (lampLit) return;
+    const autoOpenTimer = window.setTimeout(() => {
+      handleIgniteAndEnter();
+    }, 1000);
+    return () => window.clearTimeout(autoOpenTimer);
+  }, [lampLit, handleIgniteAndEnter]);
+
   const isTe = currentLang === 'te';
   const isDark = theme === 'dark';
   const themeTitle = isDark ? navCopy.switchToLight : navCopy.switchToDark;

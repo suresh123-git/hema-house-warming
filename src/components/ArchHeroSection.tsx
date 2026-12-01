@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Utensils, ArrowDown } from 'lucide-react';
+import { Calendar, Clock, Utensils, ArrowDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Language, ThemeMode } from '../data/invitation';
 import { EVENT_CONFIG, invitationContent } from '../data/invitation';
@@ -157,8 +157,8 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang, t
               </p>
             </div>
 
-            {/* Date & Lunch Badges */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mt-5">
+            {/* Date, Muhurtham & Lunch Badges */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 mt-5">
               <div
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs sm:text-sm font-semibold ${
                   isDark
@@ -171,6 +171,19 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang, t
                   className={isDark ? 'text-[#D8B467]' : 'text-[#C69749]'}
                 />
                 <span className={isTe ? 'font-te-sans' : 'font-ui'}>{copy.dateBadge}</span>
+              </div>
+              <div
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs sm:text-sm font-semibold ${
+                  isDark
+                    ? 'bg-[#123640]/90 border-[#D8B467]/50 text-[#E8C574]'
+                    : 'bg-[#EAF1EC] border-[#C69749]/55 text-[#1F4239] shadow-xs'
+                }`}
+              >
+                <Clock
+                  size={15}
+                  className={isDark ? 'text-[#E8C574]' : 'text-[#2E5B4F]'}
+                />
+                <span className={isTe ? 'font-te-sans' : 'font-ui'}>{copy.muhurthamBadge}</span>
               </div>
               <div
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs sm:text-sm font-semibold ${

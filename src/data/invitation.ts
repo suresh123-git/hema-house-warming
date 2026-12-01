@@ -47,6 +47,7 @@ export interface InvitationLocaleContent {
     hostsIntro: string;
     hostsNames: string;
     dateBadge: string;
+    muhurthamBadge: string;
     lunchBadge: string;
     countdownTitle: string;
     countdownUnits: {
@@ -71,6 +72,8 @@ export interface InvitationLocaleContent {
     subtitle: string;
     dateLabel: string;
     dateValue: string;
+    muhurthamLabel: string;
+    muhurthamValue: string;
     lunchLabel: string;
     lunchValue: string;
     calendarBtn: string;
@@ -113,7 +116,7 @@ export interface InvitationLocaleContent {
 }
 
 export const EVENT_CONFIG = {
-  isoDateTime: '2026-12-04T13:00:00+05:30',
+  isoDateTime: '2026-12-04T10:12:00+05:30',
   endIsoDateTime: '2026-12-04T16:00:00+05:30',
   coordinates: '17.816892, 83.251194',
   mapsUrl: 'https://maps.google.com/?q=17.816892,83.251194&entry=gps&g_st=aw',
@@ -121,14 +124,14 @@ export const EVENT_CONFIG = {
 
 export const invitationContent: Record<Language, InvitationLocaleContent> = {
   en: {
-    metaTitle: "Sabhapathi Family's House Warming Invitation | Kalavathi & Hemalatha",
+    metaTitle: "Sabhapathi Family's House Warming Invitation | Sabhapathi Kalavathi",
     entrance: {
       sanskritVerse: '॥ Sri Ganeshaya Namah • Shubham Bhavatu ॥',
       familyBanner: 'Sabhapathi Family Cordially Invites You',
       heading: "Sabhapathi Family's\nHouse Warming Invitation",
       hostsLabel: 'Warmly Hosted By',
-      hostsLine: 'Sabhapathi Kalavathi & Sabhapathi Hemalatha',
-      dateChip: 'Friday, 4 December 2026 • Lunch 1:00 PM',
+      hostsLine: 'Sabhapathi Kalavathi',
+      dateChip: 'Fri, 4 Dec 2026 • Muhurtham 10:12 AM • Lunch 1:00 PM',
       ctaLabel: 'Light the Lamp & Enter',
       hint: 'Tap the sacred flame or press Enter to unveil the invitation',
     },
@@ -149,8 +152,9 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       subtitle:
         'With gratitude in our hearts and joy in every corner, we welcome you to step across our new threshold and bless our new home.',
       hostsIntro: 'Warmly Invited By',
-      hostsNames: 'Sabhapathi Kalavathi & Daughter Sabhapathi Hemalatha',
+      hostsNames: 'Sabhapathi Kalavathi',
       dateBadge: 'Friday, 4 December 2026',
+      muhurthamBadge: 'Muhurtham • 10:12 AM',
       lunchBadge: 'Festive Lunch • 1:00 PM',
       countdownTitle: 'Counting Down to the Celebration',
       countdownUnits: {
@@ -183,7 +187,7 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
           number: '03',
           label: 'The Gathering',
           title: 'Shared Joy at the Table',
-          body: 'Your presence at our family lunch makes this milestone complete. Join us in celebrating this proud moment for Kalavathi & Hemalatha.',
+          body: 'Your presence at our family lunch makes this milestone complete. Join us in celebrating this proud moment for Sabhapathi Kalavathi & family.',
         },
       ],
       photoCaption: 'Warmth, serenity & sunlit corners awaiting your arrival',
@@ -193,18 +197,20 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       heading: 'Friday, 4 December 2026',
       subtitle: 'Sacred morning rituals followed by an auspicious family feast.',
       dateLabel: 'Ceremony Date',
-      dateValue: 'Friday, 4 Dec 2026',
+      dateValue: 'Fri, 4 Dec 2026',
+      muhurthamLabel: 'Muhurtham',
+      muhurthamValue: '10:12 AM',
       lunchLabel: 'Lunch Time',
       lunchValue: '1:00 PM Onwards',
       calendarBtn: 'Add to Calendar (.ics)',
       stages: [
         {
           id: 'pooja',
-          tag: 'Morning Rituals',
+          tag: 'Auspicious Muhurtham',
           title: 'Gruha Pravesham & Sacred Pooja',
-          time: 'Morning Auspicious Hours',
+          time: '10:12 AM',
           description:
-            'Traditional entry with the sacred Kalasham, Vastu prayers, and Ganapathi Homam to sanctify every corner of the home.',
+            'Traditional entry at the auspicious 10:12 AM Muhurtham with the sacred Kalasham, Vastu prayers, and Ganapathi Homam to sanctify every corner of the home.',
         },
         {
           id: 'welcome',
@@ -240,7 +246,7 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       arrivalTitle: 'Arrival Guide',
       arrivalNotes: [
         'Tap "Open in Google Maps" for turn-by-turn live directions to the pinned entrance.',
-        'Lunch begins promptly at 1:00 PM on Friday, 4 December 2026.',
+        'Muhurtham is at 10:12 AM, followed by festive lunch from 1:00 PM on Friday, 4 December 2026.',
         'Your blessings and presence with family are the greatest gifts we could ask for.',
       ],
     },
@@ -251,29 +257,29 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       letterBody:
         'As we step into our new home, we warmly invite you and your family to share in our happiness. Come bless our new beginning with your warm wishes, laughter, and company over lunch.',
       signOffLabel: 'With affection & regards,',
-      hostSignature: 'Sabhapathi Kalavathi & Sabhapathi Hemalatha',
+      hostSignature: 'Sabhapathi Kalavathi',
       blessingBtn: 'Shower Your Blessings',
       blessingConfirmed: 'Thank you for your warm blessings! We look forward to welcoming you.',
       blessingCountLabel: 'blessings showered',
     },
     footer: {
       familyBanner: "Sabhapathi Family's House Warming Invitation",
-      hosts: 'Sabhapathi Kalavathi & Sabhapathi Hemalatha',
-      dateAndPlace: 'Friday, 4 December 2026 • Lunch 1:00 PM • Visakhapatnam',
+      hosts: 'Sabhapathi Kalavathi',
+      dateAndPlace: 'Friday, 4 December 2026 • Muhurtham 10:12 AM • Lunch 1:00 PM • Visakhapatnam',
       closingLine: 'Crafted with warmth for our family & dear friends',
       backToTop: 'Back to Top',
       replayEntrance: 'Replay Entrance',
     },
   },
   te: {
-    metaTitle: 'సభాపతి వారి గృహప్రవేశ ఆహ్వానం | కళావతి & హేమలత',
+    metaTitle: 'సభాపతి వారి గృహప్రవేశ ఆహ్వానం | సభాపతి కళావతి',
     entrance: {
       sanskritVerse: '॥ శ్రీ గణేశాయ నమః • శుభం భవతు ॥',
       familyBanner: 'సభాపతి కుటుంబ సభ్యుల సాదర ఆహ్వానం',
       heading: 'సభాపతి వారి\nగృహప్రవేశ ఆహ్వానం',
       hostsLabel: 'ఆహ్వానించువారు',
-      hostsLine: 'సభాపతి కళావతి & కుమార్తె సభాపతి హేమలత',
-      dateChip: 'శుక్రవారం, 4 డిసెంబర్ 2026 • విందు భోజనం మధ్యాహ్నం 1:00 గం॥',
+      hostsLine: 'సభాపతి కళావతి',
+      dateChip: 'శుక్ర, 4 డిసెం 2026 • ముహూర్తం ఉ. 10:12 • విందు మ. 1:00 గం॥',
       ctaLabel: 'దీపం వెలిగించి లోపలికి రండి',
       hint: 'ఆహ్వాన పత్రికను తెరవడానికి పవిత్ర జ్యోతిని తాకండి',
     },
@@ -294,8 +300,9 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       subtitle:
         'భగవంతుని దయతో, పెద్దల ఆశీస్సులతో మేము నిర్మించుకున్న నూతన గృహప్రవేశ శుభ వేడుకకు మిమ్మల్ని మరియు మీ కుటుంబాన్ని ప్రేమపూర్వకంగా ఆహ్వానిస్తున్నాము.',
       hostsIntro: 'ప్రేమతో ఆహ్వానించువారు',
-      hostsNames: 'సభాపతి కళావతి మరియు కుమార్తె సభాపతి హేమలత',
+      hostsNames: 'సభాపతి కళావతి',
       dateBadge: 'శుక్రవారం, 4 డిసెంబర్ 2026',
+      muhurthamBadge: 'శుభ ముహూర్తం • ఉ. 10:12 గం॥',
       lunchBadge: 'మధ్యాహ్న విందు • 1:00 గంటకు',
       countdownTitle: 'శుభ వేడుకకు సమయం',
       countdownUnits: {
@@ -328,7 +335,7 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
           number: '03',
           label: 'ఆత్మీయ కలయిక',
           title: 'కుటుంబ సభ్యులతో విందు',
-          body: 'సభాపతి కళావతి మరియు హేమలత నిర్వహించే ఈ శుభ కార్యంలో మీ రాక మాకు కొండంత ఆనందాన్ని ఇస్తుంది.',
+          body: 'సభాపతి కళావతి గారి కుటుంబం నిర్వహించే ఈ శుభ కార్యంలో మీ రాక మాకు కొండంత ఆనందాన్ని ఇస్తుంది.',
         },
       ],
       photoCaption: 'మీ రాకకై ఎదురుచూస్తున్న ఆహ్లాదకరమైన మా నూతన గృహం',
@@ -338,18 +345,20 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       heading: 'శుక్రవారం, 4 డిసెంబర్ 2026',
       subtitle: 'ఉదయం పవిత్ర పూజా కార్యక్రమాలు మరియు మధ్యాహ్నం ఆత్మీయ విందు భోజనం.',
       dateLabel: 'శుభ దినం',
-      dateValue: 'శుక్రవారం, 4 డిసెంబర్ 2026',
+      dateValue: 'శుక్ర, 4 డిసెం 2026',
+      muhurthamLabel: 'శుభ ముహూర్తం',
+      muhurthamValue: 'ఉదయం 10:12 గం॥',
       lunchLabel: 'భోజన సమయం',
       lunchValue: 'మధ్యాహ్నం 1:00 గం॥ నుండి',
       calendarBtn: 'క్యాలెండర్‌లో చేర్చండి (.ics)',
       stages: [
         {
           id: 'pooja',
-          tag: 'ఉదయకాల పూజలు',
+          tag: 'శుభ ముహూర్తం',
           title: 'గృహప్రవేశం & గణపతి హోమం',
-          time: 'ఉదయం శుభ ముహూర్తం',
+          time: 'ఉదయం 10:12 గంటలకు',
           description:
-            'పవిత్ర కలశంతో గృహప్రవేశం, వాస్తు పూజ మరియు శుభ హోమాలతో నూతన గృహాన్ని ఆశీర్వదించే కార్యక్రమం.',
+            'ఉదయం 10:12 గంటల శుభ ముహూర్తాన పవిత్ర కలశంతో గృహప్రవేశం, వాస్తు పూజ మరియు గణపతి హోమాలతో నూతన గృహాన్ని ఆశీర్వదించే కార్యక్రమం.',
         },
         {
           id: 'welcome',
@@ -385,7 +394,7 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       arrivalTitle: 'రాక సూచనలు',
       arrivalNotes: [
         '"గూగుల్ మ్యాప్స్‌లో చూడండి" బటన్ నొక్కితే నేరుగా మా ఇంటి మార్గం కనిపిస్తుంది.',
-        'మధ్యాహ్నం 1:00 గంట నుండి విందు భోజనం ఏర్పాటు చేయబడింది.',
+        'ఉదయం 10:12 గంటలకు శుభ ముహూర్తం మరియు మధ్యాహ్నం 1:00 గంట నుండి విందు భోజనం ఏర్పాటు చేయబడింది.',
         'మీ కుటుంబ సమేత రాక మరియు ఆశీస్సులే మాకు అమూల్యమైన బహుమతి.',
       ],
     },
@@ -396,15 +405,15 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       letterBody:
         'మా నూతన గృహప్రవేశ వేడుకకు మీరందరూ సకుటుంబంగా విచ్చేసి, విందు భోజనంలో పాల్గొని మమ్మల్ని ఆశీర్వదించాలని మనస్ఫూర్తిగా కోరుకుంటున్నాము.',
       signOffLabel: 'భవదీయులు / ప్రేమతో,',
-      hostSignature: 'సభాపతి కళావతి & సభాపతి హేమలత',
+      hostSignature: 'సభాపతి కళావతి',
       blessingBtn: 'మీ శుభాశీస్సులు పంపండి',
       blessingConfirmed: 'మీ ఆశీస్సులకు హృదయపూర్వక ధన్యవాదాలు! మిమ్మల్ని ఆహ్వానించడానికి ఎదురుచూస్తున్నాము.',
       blessingCountLabel: 'ఆశీర్వాదాలు అందాయి',
     },
     footer: {
       familyBanner: 'సభాపతి వారి గృహప్రవేశ ఆహ్వానం',
-      hosts: 'సభాపతి కళావతి & సభాపతి హేమలత',
-      dateAndPlace: 'శుక్రవారం, 4 డిసెంబర్ 2026 • మధ్యాహ్నం 1:00 గం॥ • విశాఖపట్నం',
+      hosts: 'సభాపతి కళావతి',
+      dateAndPlace: 'శుక్రవారం, 4 డిసెంబర్ 2026 • ముహూర్తం ఉ. 10:12 గం॥ • విందు మ. 1:00 గం॥ • విశాఖపట్నం',
       closingLine: 'బంధుమిత్రులందరికీ ఆత్మీయ ఆహ్వానం',
       backToTop: 'పైకి వెళ్ళండి',
       replayEntrance: 'ప్రారంభం మళ్ళీ చూడండి',
