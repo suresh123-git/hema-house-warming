@@ -367,8 +367,8 @@ export const JaliEntranceScreen: React.FC<JaliEntranceScreenProps> = ({
               lampLit ? 'pointer-events-none' : ''
             }`}
           >
-            <div className="relative w-full max-w-md max-h-full overflow-y-auto rounded-t-[8rem] sm:rounded-t-[12rem] rounded-b-2xl sm:rounded-b-3xl bg-gradient-to-b from-[#123640]/95 via-[#0E2B33]/96 to-[#091D23]/98 border border-[#D8B467]/65 px-4 sm:px-9 pt-6 pb-5 sm:pt-8 sm:pb-7 text-center shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-sm">
-              <div className="pointer-events-none absolute inset-2 rounded-t-[11.2rem] rounded-b-2xl border border-[#D8B467]/25" />
+            <div className="relative w-full max-w-md max-h-full overflow-y-auto no-scrollbar rounded-t-[8rem] sm:rounded-t-[12rem] rounded-b-2xl sm:rounded-b-3xl bg-gradient-to-b from-[#123640]/95 via-[#0E2B33]/96 to-[#091D23]/98 border border-[#D8B467]/65 px-4 sm:px-9 pt-5 pb-4 sm:pt-7 sm:pb-6 text-center shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+              <div className="pointer-events-none absolute inset-2 rounded-t-[7.5rem] sm:rounded-t-[11.2rem] rounded-b-2xl border border-[#D8B467]/25" />
 
               <div className="flex justify-center text-[#D8B467] mb-2">
                 <LotusCrest className="w-9 h-9 sm:w-10 sm:h-10" />
@@ -403,7 +403,7 @@ export const JaliEntranceScreen: React.FC<JaliEntranceScreenProps> = ({
                 ))}
               </h1>
 
-              <KolamArchDivider className="text-[#D8B467] my-3" />
+              <KolamArchDivider className="text-[#D8B467] my-2.5" />
 
               <p
                 className={`${
@@ -431,7 +431,7 @@ export const JaliEntranceScreen: React.FC<JaliEntranceScreenProps> = ({
               </div>
 
               {/* Interactive Diya Ignition Trigger (Clicking Lamp or Button Opens the Doors) */}
-              <div className="mt-5 flex flex-col items-center">
+              <div className="mt-4 flex flex-col items-center">
                 <button
                   id="ignite-lamp-btn"
                   type="button"
