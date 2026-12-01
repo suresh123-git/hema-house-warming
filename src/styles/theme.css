@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  --peacock-deep: #0B242B;
+  --peacock-mid: #123640;
+  --peacock-soft: #1A4854;
+  --silk-ivory: #FAF7F0;
+  --sandstone: #EFE7D8;
+  --gold-antique: #D8B467;
+  --saffron-marigold: #D98B28;
+  --lotus-crimson: #A8384B;
+  --ink-slate: #17282E;
+  --ink-muted: #4B6268;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-crest {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-calligraphy {
+  font-family: 'Alex Brush', cursive;
+}
+
+.font-te-serif {
+  font-family: 'Noto Serif Telugu', Georgia, serif;
+}
+
+.font-te-sans {
+  font-family: 'Noto Sans Telugu', system-ui, sans-serif;
+}
+
+/* Arched architectural photo framing */
+.arch-frame {
+  border-radius: 9999px 9999px 1.25rem 1.25rem;
+}
+
+.arch-frame-subtle {
+  border-radius: 12rem 12rem 1rem 1rem;
+}
+
+/* Kolam dotted geometric pattern for light parchment surfaces */
+.kolam-dot-bg {
+  background-image: radial-gradient(rgba(18, 54, 64, 0.1) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+/* Subtle architectural jali lattice pattern for dark peacock surfaces */
+.jali-grid-bg {
+  background-image:
+    linear-gradient(45deg, rgba(216, 180, 103, 0.07) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(216, 180, 103, 0.07) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(216, 180, 103, 0.07) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(216, 180, 103, 0.07) 75%);
+  background-size: 36px 36px;
+  background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+}
+
+/* Diya sacred flame animation */
+@keyframes sacredFlame {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 0 10px rgba(217, 139, 40, 0.85));
+  }
+  35% {
+    transform: scale(1.07, 1.1) translateY(-1px) rotate(1.5deg);
+    filter: drop-shadow(0 0 16px rgba(248, 196, 86, 0.95));
+  }
+  70% {
+    transform: scale(0.96, 0.98) translateY(0.5px) rotate(-1.5deg);
+    filter: drop-shadow(0 0 8px rgba(217, 139, 40, 0.75));
+  }
+}
+
+.animate-sacred-flame {
+  transform-origin: bottom center;
+  animation: sacredFlame 2.4s ease-in-out infinite;
+}
+
+/* Rising golden bokeh / diya embers */
+@keyframes emberRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(24px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-ember-rise {
+  animation: emberRise linear infinite;
+}
+
+/* Subtle pulsing halo ring on entrance lamp */
+@keyframes pulseHalo {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+.animate-pulse-halo {
+  animation: pulseHalo 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
