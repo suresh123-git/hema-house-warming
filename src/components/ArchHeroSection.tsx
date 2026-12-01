@@ -53,7 +53,7 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
   return (
     <section
       id="hero"
-      aria-label="Sabhapathi Vari Gruha Pravesa Aahvanam Hero"
+      aria-label="Sabhapathi Family House Warming Invitation Hero"
       className="relative w-full bg-[#0B242B] text-[#FAF7F0] pt-20 sm:pt-24 overflow-hidden jali-grid-bg"
     >
       {/* Warm golden ambient glow behind the arch */}
@@ -87,8 +87,8 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
             <h1
               className={`${
                 isTe
-                  ? 'font-te-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.2]'
-                  : 'font-editorial text-4xl sm:text-5xl lg:text-[58px] leading-[1.1]'
+                  ? 'font-te-serif text-3xl sm:text-5xl lg:text-6xl leading-[1.2]'
+                  : 'font-editorial text-3xl sm:text-5xl lg:text-[58px] leading-[1.1]'
               } font-semibold text-[#FAF7F0] tracking-tight`}
             >
               {copy.title.split('\n').map((line, i) => (
@@ -199,7 +199,7 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
             transition={{ duration: 0.85, delay: 0.1 }}
             className="lg:col-span-5 flex flex-col items-center"
           >
-            <div className="relative w-full max-w-[360px] sm:max-w-[400px] p-3 arch-frame bg-gradient-to-b from-[#D8B467]/45 via-[#D8B467]/15 to-[#123640]/60 shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
+            <div className="relative w-full max-w-[290px] sm:max-w-[380px] lg:max-w-[400px] p-2.5 sm:p-3 arch-frame bg-gradient-to-b from-[#D8B467]/45 via-[#D8B467]/15 to-[#123640]/60 shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
               <div className="overflow-hidden arch-frame border border-[#D8B467]/50 bg-[#07181D]">
                 <img
                   src="/assets/images/hero-courtyard.jpg"

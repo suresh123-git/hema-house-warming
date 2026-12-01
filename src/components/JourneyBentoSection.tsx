@@ -58,7 +58,7 @@ export const JourneyBentoSection: React.FC<JourneyBentoSectionProps> = ({ curren
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.65 }}
-            className="lg:col-span-6 relative rounded-3xl overflow-hidden bg-[#123640] border border-[#D8B467]/40 shadow-[0_18px_45px_rgba(11,36,43,0.12)] flex flex-col justify-end min-h-[340px] sm:min-h-[420px]"
+            className="lg:col-span-6 relative rounded-3xl overflow-hidden bg-[#123640] border border-[#D8B467]/40 shadow-[0_18px_45px_rgba(11,36,43,0.12)] flex flex-col justify-end min-h-[260px] sm:min-h-[380px] lg:min-h-[420px]"
           >
             <img
               src="/assets/images/sanctuary-interior.jpg"

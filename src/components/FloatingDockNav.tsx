@@ -67,14 +67,14 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
   return (
     <>
       {/* Top Floating Corner Controls */}
-      <div className="fixed top-4 inset-x-4 z-40 flex items-center justify-between pointer-events-none">
+      <div className="fixed top-3 sm:top-4 inset-x-3 sm:inset-x-4 z-40 flex items-center justify-between gap-2 pointer-events-none">
         {/* Top-Left Minimal Family Crest */}
         <button
           type="button"
           onClick={() => jumpTo('hero')}
-          className="pointer-events-auto cursor-pointer flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#0B242B]/80 backdrop-blur-md border border-[#D8B467]/40 text-[#FAF7F0] shadow-lg hover:border-[#D8B467] transition-all"
+          className="pointer-events-auto cursor-pointer flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[#0B242B]/85 backdrop-blur-md border border-[#D8B467]/40 text-[#FAF7F0] shadow-lg hover:border-[#D8B467] transition-all shrink-0"
         >
-          <LotusCrest className="w-5 h-5 text-[#D8B467]" />
+          <LotusCrest className="w-4 h-4 sm:w-5 sm:h-5 text-[#D8B467]" />
           <span
             className={`${
               isTe ? 'font-te-serif text-xs sm:text-sm' : 'font-crest text-xs sm:text-sm'
@@ -85,7 +85,7 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
         </button>
 
         {/* Top-Right Language + Replay Utility Capsule */}
-        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 px-2 py-1.5 rounded-full bg-[#0B242B]/80 backdrop-blur-md border border-[#D8B467]/40 shadow-lg">
+        <div className="pointer-events-auto flex items-center gap-1 sm:gap-2 px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-full bg-[#0B242B]/85 backdrop-blur-md border border-[#D8B467]/40 shadow-lg shrink-0">
           {/* 2-Language Segmented Pill: EN | తెలుగు */}
           <div className="flex items-center bg-[#07181D]/90 p-0.5 rounded-full border border-[#D8B467]/25">
             {(
@@ -98,7 +98,7 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
                 key={lang.code}
                 type="button"
                 onClick={() => onLanguageChange(lang.code)}
-                className={`cursor-pointer px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all ${lang.font} ${
+                className={`cursor-pointer px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all ${lang.font} ${
                   currentLang === lang.code
                     ? 'bg-[#D8B467] text-[#0B242B]'
                     : 'text-[#FAF7F0]/75 hover:text-[#FAF7F0]'
@@ -115,9 +115,9 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
             onClick={onReplayEntrance}
             title={navCopy.replay}
             aria-label={navCopy.replay}
-            className="cursor-pointer p-2 rounded-full text-[#E8C574] hover:bg-[#123640] transition-colors"
+            className="cursor-pointer p-1.5 sm:p-2 rounded-full text-[#E8C574] hover:bg-[#123640] transition-colors"
           >
-            <RotateCcw size={15} />
+            <RotateCcw size={14} className="sm:w-[15px] sm:h-[15px]" />
           </button>
         </div>
       </div>
@@ -125,9 +125,9 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
       {/* Bottom Floating Glassmorphic Navigation Dock */}
       <nav
         aria-label="Primary Section Navigation"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw]"
+        className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[96vw]"
       >
-        <div className="flex items-center gap-1 sm:gap-1.5 px-2 py-1.5 rounded-full bg-[#0B242B]/88 backdrop-blur-xl border border-[#D8B467]/45 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+        <div className="flex items-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-2 py-1.5 rounded-full bg-[#0B242B]/90 backdrop-blur-xl border border-[#D8B467]/45 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
           {dockItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -135,7 +135,7 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => jumpTo(item.id)}
-                className={`cursor-pointer flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 ${
+                className={`cursor-pointer flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
                   isTe ? 'font-te-sans' : 'font-ui'
                 } ${
                   isActive
@@ -144,7 +144,7 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
                 }`}
               >
                 {item.icon}
-                <span className={isActive ? 'inline' : 'hidden md:inline'}>
+                <span className={isActive ? 'inline max-w-[88px] sm:max-w-none truncate' : 'hidden md:inline'}>
                   {item.label}
                 </span>
               </button>

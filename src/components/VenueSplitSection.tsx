@@ -82,9 +82,9 @@ export const VenueSplitSection: React.FC<VenueSplitSectionProps> = ({ currentLan
             </svg>
 
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#07181D]/80 border border-[#D8B467]/40 text-[#E8C574] text-xs font-semibold mb-5">
-                <Compass size={14} />
-                <span className="font-ui tracking-wide">{copy.coordsLabel}</span>
+              <div className="inline-flex items-center gap-2 max-w-full px-3 py-1.5 rounded-full bg-[#07181D]/80 border border-[#D8B467]/40 text-[#E8C574] text-[11px] sm:text-xs font-semibold mb-5">
+                <Compass size={14} className="shrink-0" />
+                <span className="font-ui tracking-wide truncate">{copy.coordsLabel}</span>
               </div>
 
               <div className="flex items-start gap-4">
@@ -111,12 +111,12 @@ export const VenueSplitSection: React.FC<VenueSplitSectionProps> = ({ currentLan
             </div>
 
             {/* Action Buttons */}
-            <div className="relative z-10 flex flex-wrap items-center gap-3 mt-8">
+            <div className="relative z-10 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mt-8">
               <a
                 href={EVENT_CONFIG.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#D8B467] to-[#E8C574] hover:brightness-105 text-[#0B242B] font-bold text-xs sm:text-sm shadow-lg transition-all active:scale-95 ${
+                className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#D8B467] to-[#E8C574] hover:brightness-105 text-[#0B242B] font-bold text-xs sm:text-sm shadow-lg transition-all active:scale-95 ${
                   isTe ? 'font-te-sans' : 'font-ui'
                 }`}
               >
@@ -127,7 +127,7 @@ export const VenueSplitSection: React.FC<VenueSplitSectionProps> = ({ currentLan
               <button
                 type="button"
                 onClick={handleCopyLocation}
-                className={`cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#07181D]/80 hover:bg-[#07181D] text-[#FAF7F0] border border-[#D8B467]/45 font-medium text-xs sm:text-sm transition-all active:scale-95 ${
+                className={`cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#07181D]/80 hover:bg-[#07181D] text-[#FAF7F0] border border-[#D8B467]/45 font-medium text-xs sm:text-sm transition-all active:scale-95 ${
                   isTe ? 'font-te-sans' : 'font-ui'
                 }`}
               >

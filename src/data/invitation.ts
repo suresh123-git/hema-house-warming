@@ -22,6 +22,7 @@ export interface InvitationLocaleContent {
     sanskritVerse: string;
     familyBanner: string;
     heading: string;
+    hostsLabel: string;
     hostsLine: string;
     dateChip: string;
     ctaLabel: string;
@@ -117,12 +118,13 @@ export const EVENT_CONFIG = {
 
 export const invitationContent: Record<Language, InvitationLocaleContent> = {
   en: {
-    metaTitle: 'Sabhapathi Vari Gruha Pravesa Aahvanam | Kalavathi & Hemalatha',
+    metaTitle: "Sabhapathi Family's House Warming Invitation | Kalavathi & Hemalatha",
     entrance: {
-      sanskritVerse: '॥ శ్రీ గణేశాయ నమః • శుభం భవతు ॥',
+      sanskritVerse: '॥ Sri Ganeshaya Namah • Shubham Bhavatu ॥',
       familyBanner: 'Sabhapathi Family Cordially Invites You',
-      heading: 'Sabhapathi Vari\nGruha Pravesa Aahvanam',
-      hostsLine: 'Hosted by Sabhapathi Kalavathi & Sabhapathi Hemalatha',
+      heading: "Sabhapathi Family's\nHouse Warming Invitation",
+      hostsLabel: 'Warmly Hosted By',
+      hostsLine: 'Sabhapathi Kalavathi & Sabhapathi Hemalatha',
       dateChip: 'Friday, 4 December 2026 • Lunch 1:00 PM',
       ctaLabel: 'Light the Lamp & Enter',
       hint: 'Tap the sacred flame or press Enter to unveil the invitation',
@@ -138,7 +140,7 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
     },
     hero: {
       eyebrow: 'Auspicious House Warming Ceremony',
-      title: 'Sabhapathi Vari\nGruha Pravesa Aahvanam',
+      title: "Sabhapathi Family's\nHouse Warming Invitation",
       subtitle:
         'With gratitude in our hearts and joy in every corner, we welcome you to step across our new threshold and bless our new home.',
       hostsIntro: 'Warmly Invited By',
@@ -250,7 +252,7 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       blessingCountLabel: 'blessings showered',
     },
     footer: {
-      familyBanner: 'Sabhapathi Vari Gruha Pravesa Aahvanam',
+      familyBanner: "Sabhapathi Family's House Warming Invitation",
       hosts: 'Sabhapathi Kalavathi & Sabhapathi Hemalatha',
       dateAndPlace: 'Friday, 4 December 2026 • Lunch 1:00 PM • Visakhapatnam',
       closingLine: 'Crafted with warmth for our family & dear friends',
@@ -264,7 +266,8 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       sanskritVerse: '॥ శ్రీ గణేశాయ నమః • శుభం భవతు ॥',
       familyBanner: 'సభాపతి కుటుంబ సభ్యుల సాదర ఆహ్వానం',
       heading: 'సభాపతి వారి\nగృహప్రవేశ ఆహ్వానం',
-      hostsLine: 'ఆహ్వానించువారు: సభాపతి కళావతి & కుమార్తె సభాపతి హేమలత',
+      hostsLabel: 'ఆహ్వానించువారు',
+      hostsLine: 'సభాపతి కళావతి & కుమార్తె సభాపతి హేమలత',
       dateChip: 'శుక్రవారం, 4 డిసెంబర్ 2026 • విందు భోజనం మధ్యాహ్నం 1:00 గం॥',
       ctaLabel: 'దీపం వెలిగించి లోపలికి రండి',
       hint: 'ఆహ్వాన పత్రికను తెరవడానికి పవిత్ర జ్యోతిని తాకండి',

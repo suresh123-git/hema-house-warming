@@ -40,10 +40,10 @@ export const BlessingPatrikaSection: React.FC<BlessingPatrikaSectionProps> = ({ 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.65 }}
-          className="relative rounded-3xl bg-white/95 border-2 border-[#D8B467]/55 p-7 sm:p-12 md:p-14 text-center shadow-[0_22px_60px_rgba(11,36,43,0.09)]"
+          className="relative rounded-3xl bg-white/95 border-2 border-[#D8B467]/55 p-5 sm:p-12 md:p-14 text-center shadow-[0_22px_60px_rgba(11,36,43,0.09)]"
         >
           {/* Inner hairline gold patrika border */}
-          <div className="pointer-events-none absolute inset-3 rounded-2xl border border-[#123640]/15" />
+          <div className="pointer-events-none absolute inset-2 sm:inset-3 rounded-2xl border border-[#123640]/15" />
 
           <div className="relative z-10 flex flex-col items-center">
             <LotusCrest className="w-11 h-11 text-[#A8384B] mb-3" />
@@ -118,7 +118,7 @@ export const BlessingPatrikaSection: React.FC<BlessingPatrikaSectionProps> = ({ 
               </button>
 
               {hasBlessed && (
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EFE7D8] text-[#0B242B] border border-[#D8B467]/60 text-xs sm:text-sm font-medium mt-1">
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl sm:rounded-full bg-[#EFE7D8] text-[#0B242B] border border-[#D8B467]/60 text-xs sm:text-sm font-medium mt-1">
                   <CheckCircle2 size={15} className="text-[#123640] shrink-0" />
                   <span className={isTe ? 'font-te-sans' : 'font-ui'}>
                     {copy.blessingConfirmed} ({blessingCount} {copy.blessingCountLabel})

@@ -19,7 +19,7 @@ function downloadCalendarInvite() {
     'DTSTAMP:20261201T000000Z',
     'DTSTART:20261204T073000Z',
     'DTEND:20261204T103000Z',
-    'SUMMARY:Sabhapathi Vari Gruha Pravesa Aahvanam (Kalavathi & Hemalatha)',
+    'SUMMARY:Sabhapathi Family House Warming Invitation (Kalavathi & Hemalatha)',
     'DESCRIPTION:Warmly invited by Sabhapathi Kalavathi & daughter Sabhapathi Hemalatha. Festive Lunch at 1:00 PM IST.',
     `LOCATION:Sabhapathi Residence, Visakhapatnam (${EVENT_CONFIG.coordinates})`,
     `URL:${EVENT_CONFIG.mapsUrl}`,
@@ -154,7 +154,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
             className="lg:col-span-5 flex flex-col gap-5"
           >
             {/* Quick Highlight Pill Grid */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:gap-4">
               <div className="rounded-2xl bg-[#FAF7F0] border border-[#D8B467]/45 p-4 text-center shadow-xs">
                 <p
                   className={`${
