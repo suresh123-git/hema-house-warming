@@ -1,4 +1,5 @@
 export type Language = 'en' | 'te';
+export type ThemeMode = 'light' | 'dark';
 
 export interface ScheduleStage {
   id: string;
@@ -36,6 +37,8 @@ export interface InvitationLocaleContent {
     venue: string;
     blessings: string;
     replay: string;
+    switchToDark: string;
+    switchToLight: string;
   };
   hero: {
     eyebrow: string;
@@ -137,6 +140,8 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       venue: 'Location',
       blessings: 'Blessings',
       replay: 'Replay Entrance',
+      switchToDark: 'Switch to Dark Mode',
+      switchToLight: 'Switch to Light Mode',
     },
     hero: {
       eyebrow: 'Auspicious House Warming Ceremony',
@@ -280,6 +285,8 @@ export const invitationContent: Record<Language, InvitationLocaleContent> = {
       venue: 'వేదిక',
       blessings: 'ఆశీస్సులు',
       replay: 'మళ్ళీ చూడండి',
+      switchToDark: 'డార్క్ మోడ్',
+      switchToLight: 'లైట్ మోడ్',
     },
     hero: {
       eyebrow: 'శుభ గృహప్రవేశ మహోత్సవం',

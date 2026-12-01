@@ -1,11 +1,12 @@
 import React from 'react';
 import { CalendarPlus, Clock, Sparkles, Utensils } from 'lucide-react';
 import { motion } from 'framer-motion';
-import type { Language } from '../data/invitation';
+import type { Language, ThemeMode } from '../data/invitation';
 import { EVENT_CONFIG, invitationContent } from '../data/invitation';
 
 interface ScheduleSectionProps {
   currentLang: Language;
+  theme: ThemeMode;
 }
 
 function downloadCalendarInvite() {
@@ -38,15 +39,20 @@ function downloadCalendarInvite() {
   URL.revokeObjectURL(url);
 }
 
-export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang }) => {
+export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang, theme }) => {
   const copy = invitationContent[currentLang].schedule;
   const isTe = currentLang === 'te';
+  const isDark = theme === 'dark';
 
   return (
     <section
       id="schedule"
       aria-label="Ceremony Itinerary and Schedule"
-      className="relative w-full bg-[#F5EFE6] text-[#223833] py-16 sm:py-24 border-t border-[#E6DAC7] overflow-hidden"
+      className={`relative w-full py-16 sm:py-24 border-t overflow-hidden transition-colors duration-300 ${
+        isDark
+          ? 'bg-[#EFE7D8] text-[#17282E] border-[#DFD2BA]'
+          : 'bg-[#F5EFE6] text-[#223833] border-[#E6DAC7]'
+      }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-10">
         {/* Top Row: Heading + Add to Calendar Button */}
@@ -55,21 +61,23 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
             <p
               className={`${
                 isTe ? 'font-te-sans' : 'font-ui'
-              } text-xs font-bold uppercase tracking-[0.25em] text-[#B85364] mb-2.5`}
+              } text-xs font-bold uppercase tracking-[0.25em] mb-2.5 ${
+                isDark ? 'text-[#A8384B]' : 'text-[#B85364]'
+              }`}
             >
               {copy.eyebrow}
             </p>
             <h2
               className={`${
                 isTe ? 'font-te-serif text-3xl sm:text-5xl' : 'font-editorial text-3xl sm:text-5xl'
-              } font-semibold text-[#1F4239]`}
+              } font-semibold ${isDark ? 'text-[#0B242B]' : 'text-[#1F4239]'}`}
             >
               {copy.heading}
             </h2>
             <p
               className={`${
                 isTe ? 'font-te-sans text-base' : 'font-ui text-sm sm:text-base'
-              } text-[#536B65] mt-2 max-w-xl`}
+              } mt-2 max-w-xl ${isDark ? 'text-[#4B6268]' : 'text-[#536B65]'}`}
             >
               {copy.subtitle}
             </p>
@@ -78,16 +86,21 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
           <button
             type="button"
             onClick={downloadCalendarInvite}
-            className={`cursor-pointer self-start md:self-auto inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#2E5B4F] hover:bg-[#1F4239] text-[#FCFBF8] border border-[#C69749]/50 shadow-sm transition-all active:scale-95 text-xs sm:text-sm font-semibold ${
-              isTe ? 'font-te-sans' : 'font-ui'
-            }`}
+            className={`cursor-pointer self-start md:self-auto inline-flex items-center gap-2.5 px-5 py-3 rounded-full border shadow-sm transition-all active:scale-95 text-xs sm:text-sm font-semibold ${
+              isDark
+                ? 'bg-[#0B242B] hover:bg-[#123640] text-[#E8C574] border-[#D8B467]/50'
+                : 'bg-[#2E5B4F] hover:bg-[#1F4239] text-[#FCFBF8] border-[#C69749]/50'
+            } ${isTe ? 'font-te-sans' : 'font-ui'}`}
           >
-            <CalendarPlus size={17} className="text-[#DFB96E]" />
+            <CalendarPlus
+              size={17}
+              className={isDark ? 'text-[#E8C574]' : 'text-[#DFB96E]'}
+            />
             <span>{copy.calendarBtn}</span>
           </button>
         </div>
 
-        {/* Main Split: Left Vertical Ritual Timeline | Right Pooja Kalash Feature + Date/Lunch Summary */}
+        {/* Main Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left 7 Cols: Timeline */}
           <div className="lg:col-span-7 space-y-5">
@@ -100,7 +113,11 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className={`relative rounded-3xl p-6 sm:p-7 border transition-all ${
                   stage.highlight
-                    ? 'bg-[#244940] text-[#FCFBF8] border-[#C69749] shadow-[0_18px_42px_rgba(31,66,57,0.16)]'
+                    ? isDark
+                      ? 'bg-[#0B242B] text-[#FAF7F0] border-[#D8B467] shadow-[0_18px_42px_rgba(11,36,43,0.2)]'
+                      : 'bg-[#244940] text-[#FCFBF8] border-[#C69749] shadow-[0_18px_42px_rgba(31,66,57,0.16)]'
+                    : isDark
+                    ? 'bg-[#FAF7F0] text-[#17282E] border-[#D8B467]/40 shadow-sm'
                     : 'bg-[#FCFBF8] text-[#223833] border-[#C69749]/40 shadow-xs'
                 }`}
               >
@@ -108,7 +125,11 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
                   <span
                     className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-full ${
                       stage.highlight
-                        ? 'bg-[#DFB96E] text-[#1F4239]'
+                        ? isDark
+                          ? 'bg-[#D98B28] text-[#0B242B]'
+                          : 'bg-[#DFB96E] text-[#1F4239]'
+                        : isDark
+                        ? 'bg-[#EFE7D8] text-[#A8384B]'
                         : 'bg-[#F5EFE6] text-[#B85364]'
                     } ${isTe ? 'font-te-sans' : 'font-ui'}`}
                   >
@@ -118,7 +139,13 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
 
                   <span
                     className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold ${
-                      stage.highlight ? 'text-[#DFB96E]' : 'text-[#2E5B4F]'
+                      stage.highlight
+                        ? isDark
+                          ? 'text-[#E8C574]'
+                          : 'text-[#DFB96E]'
+                        : isDark
+                        ? 'text-[#123640]'
+                        : 'text-[#2E5B4F]'
                     } ${isTe ? 'font-te-sans' : 'font-ui'}`}
                   >
                     <Clock size={14} />
@@ -129,7 +156,13 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
                 <h3
                   className={`${
                     isTe ? 'font-te-serif text-xl sm:text-2xl' : 'font-editorial text-xl sm:text-2xl'
-                  } font-semibold mb-2 ${stage.highlight ? 'text-[#FCFBF8]' : 'text-[#1F4239]'}`}
+                  } font-semibold mb-2 ${
+                    stage.highlight
+                      ? 'text-[#FCFBF8]'
+                      : isDark
+                      ? 'text-[#0B242B]'
+                      : 'text-[#1F4239]'
+                  }`}
                 >
                   {stage.title}
                 </h3>
@@ -137,7 +170,13 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
                 <p
                   className={`${
                     isTe ? 'font-te-sans text-sm' : 'font-ui text-sm'
-                  } leading-relaxed ${stage.highlight ? 'text-[#FCFBF8]/85' : 'text-[#536B65]'}`}
+                  } leading-relaxed ${
+                    stage.highlight
+                      ? 'text-[#FAF7F0]/85'
+                      : isDark
+                      ? 'text-[#4B6268]'
+                      : 'text-[#536B65]'
+                  }`}
                 >
                   {stage.description}
                 </p>
@@ -155,34 +194,50 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
           >
             {/* Quick Highlight Pill Grid */}
             <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:gap-4">
-              <div className="rounded-2xl bg-[#FCFBF8] border border-[#C69749]/45 p-4 text-center shadow-xs">
+              <div
+                className={`rounded-2xl border p-4 text-center shadow-xs ${
+                  isDark
+                    ? 'bg-[#FAF7F0] border-[#D8B467]/45'
+                    : 'bg-[#FCFBF8] border-[#C69749]/45'
+                }`}
+              >
                 <p
                   className={`${
                     isTe ? 'font-te-sans' : 'font-ui'
-                  } text-[11px] uppercase tracking-widest text-[#B85364] font-bold`}
+                  } text-[11px] uppercase tracking-widest font-bold ${
+                    isDark ? 'text-[#A8384B]' : 'text-[#B85364]'
+                  }`}
                 >
                   {copy.dateLabel}
                 </p>
                 <p
                   className={`${
                     isTe ? 'font-te-serif text-base sm:text-lg' : 'font-editorial text-base sm:text-lg'
-                  } font-semibold text-[#1F4239] mt-1`}
+                  } font-semibold mt-1 ${isDark ? 'text-[#0B242B]' : 'text-[#1F4239]'}`}
                 >
                   {copy.dateValue}
                 </p>
               </div>
-              <div className="rounded-2xl bg-[#EAF1EC] border border-[#C69749]/60 p-4 text-center shadow-xs text-[#1F4239]">
+              <div
+                className={`rounded-2xl border p-4 text-center shadow-xs ${
+                  isDark
+                    ? 'bg-[#123640] border-[#D8B467]/60 text-[#FAF7F0]'
+                    : 'bg-[#EAF1EC] border-[#C69749]/60 text-[#1F4239]'
+                }`}
+              >
                 <p
                   className={`${
                     isTe ? 'font-te-sans' : 'font-ui'
-                  } text-[11px] uppercase tracking-widest text-[#2E5B4F] font-bold`}
+                  } text-[11px] uppercase tracking-widest font-bold ${
+                    isDark ? 'text-[#E8C574]' : 'text-[#2E5B4F]'
+                  }`}
                 >
                   {copy.lunchLabel}
                 </p>
                 <p
                   className={`${
                     isTe ? 'font-te-serif text-base sm:text-lg' : 'font-editorial text-base sm:text-lg'
-                  } font-semibold text-[#1F4239] mt-1`}
+                  } font-semibold mt-1 ${isDark ? 'text-[#FAF7F0]' : 'text-[#1F4239]'}`}
                 >
                   {copy.lunchValue}
                 </p>
@@ -190,7 +245,13 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
             </div>
 
             {/* Ceremonial Kalasham & Kuthuvilakku Image Card */}
-            <div className="rounded-3xl overflow-hidden bg-white border border-[#C69749]/50 shadow-[0_16px_40px_rgba(31,66,57,0.1)]">
+            <div
+              className={`rounded-3xl overflow-hidden border ${
+                isDark
+                  ? 'bg-[#0B242B] border-[#D8B467]/50 shadow-[0_20px_48px_rgba(11,36,43,0.18)]'
+                  : 'bg-white border-[#C69749]/50 shadow-[0_16px_40px_rgba(31,66,57,0.1)]'
+              }`}
+            >
               <div className="overflow-hidden">
                 <img
                   src="/assets/images/pooja-kalash.jpg"
@@ -202,14 +263,14 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ currentLang })
                 <h4
                   className={`${
                     isTe ? 'font-te-serif text-lg' : 'font-editorial text-xl'
-                  } text-[#1F4239] font-semibold`}
+                  } font-semibold ${isDark ? 'text-[#E8C574]' : 'text-[#1F4239]'}`}
                 >
                   {copy.photoTitle}
                 </h4>
                 <p
                   className={`${
                     isTe ? 'font-te-sans text-xs sm:text-sm' : 'font-ui text-xs sm:text-sm'
-                  } text-[#536B65] mt-1`}
+                  } mt-1 ${isDark ? 'text-[#FAF7F0]/75' : 'text-[#536B65]'}`}
                 >
                   {copy.photoSubtitle}
                 </p>

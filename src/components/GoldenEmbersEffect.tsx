@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import type { ThemeMode } from '../data/invitation';
 
 interface EmberParticle {
   id: number;
@@ -12,7 +13,9 @@ interface EmberParticle {
 /**
  * Subtle rising golden diya-embers / warm bokeh particles
  */
-export const GoldenEmbersEffect: React.FC = () => {
+export const GoldenEmbersEffect: React.FC<{ theme: ThemeMode }> = ({ theme }) => {
+  const isDark = theme === 'dark';
+
   const embers: EmberParticle[] = useMemo(() => {
     const seeds = [
       { left: 6, size: 4, duration: 14, delay: -2, opacity: 0.45 },
@@ -44,7 +47,9 @@ export const GoldenEmbersEffect: React.FC = () => {
       {embers.map((ember) => (
         <span
           key={ember.id}
-          className="absolute -bottom-4 rounded-full bg-[#C69749] animate-ember-rise"
+          className={`absolute -bottom-4 rounded-full animate-ember-rise ${
+            isDark ? 'bg-[#E8C574]' : 'bg-[#C69749]'
+          }`}
           style={{
             left: ember.left,
             width: `${ember.size}px`,
@@ -52,7 +57,9 @@ export const GoldenEmbersEffect: React.FC = () => {
             animationDuration: ember.duration,
             animationDelay: ember.delay,
             opacity: ember.opacity,
-            boxShadow: '0 0 10px 2px rgba(217, 139, 40, 0.38)',
+            boxShadow: isDark
+              ? '0 0 10px 2px rgba(217, 139, 40, 0.55)'
+              : '0 0 10px 2px rgba(217, 139, 40, 0.38)',
           }}
         />
       ))}
