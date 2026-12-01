@@ -23,17 +23,17 @@ export const CourtyardFooter: React.FC<CourtyardFooterProps> = ({
   return (
     <footer
       aria-label="Invitation Footer"
-      className="relative w-full bg-[#07181D] text-[#FAF7F0] overflow-hidden"
+      className="relative w-full bg-[#DFEAE3] text-[#1F4239] overflow-hidden"
     >
-      <ScallopedBandEdge fill="#FAF7F0" flip />
+      <ScallopedBandEdge fill="#FCFBF8" flip />
 
       <div className="max-w-5xl mx-auto px-6 pt-12 pb-28 text-center flex flex-col items-center">
-        <LotusCrest className="w-10 h-10 text-[#D8B467] mb-3" />
+        <LotusCrest className="w-10 h-10 text-[#C69749] mb-3" />
 
         <h3
           className={`${
             isTe ? 'font-te-serif text-xl sm:text-2xl' : 'font-editorial text-2xl sm:text-3xl'
-          } text-[#FAF7F0] font-semibold`}
+          } text-[#1F4239] font-semibold`}
         >
           {copy.familyBanner}
         </h3>
@@ -41,7 +41,7 @@ export const CourtyardFooter: React.FC<CourtyardFooterProps> = ({
         <p
           className={`${
             isTe ? 'font-te-sans text-sm sm:text-base' : 'font-ui text-sm sm:text-base'
-          } text-[#E8C574] font-medium mt-2`}
+          } text-[#2E5B4F] font-semibold mt-2`}
         >
           {copy.hosts}
         </p>
@@ -49,7 +49,7 @@ export const CourtyardFooter: React.FC<CourtyardFooterProps> = ({
         <p
           className={`${
             isTe ? 'font-te-sans text-xs sm:text-sm' : 'font-ui text-xs sm:text-sm'
-          } text-[#FAF7F0]/70 mt-1.5`}
+          } text-[#536B65] mt-1.5`}
         >
           {copy.dateAndPlace}
         </p>
@@ -58,22 +58,22 @@ export const CourtyardFooter: React.FC<CourtyardFooterProps> = ({
           <button
             type="button"
             onClick={scrollToTop}
-            className={`cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#123640] hover:bg-[#1A4854] border border-[#D8B467]/40 text-xs text-[#FAF7F0] transition-colors ${
+            className={`cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#FCFBF8] border border-[#C69749]/50 text-xs font-medium text-[#1F4239] shadow-2xs transition-colors ${
               isTe ? 'font-te-sans' : 'font-ui'
             }`}
           >
-            <ArrowUp size={14} className="text-[#D8B467]" />
+            <ArrowUp size={14} className="text-[#C69749]" />
             <span>{copy.backToTop}</span>
           </button>
 
           <button
             type="button"
             onClick={onReplayEntrance}
-            className={`cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#123640] hover:bg-[#1A4854] border border-[#D8B467]/40 text-xs text-[#FAF7F0] transition-colors ${
+            className={`cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#FCFBF8] border border-[#C69749]/50 text-xs font-medium text-[#1F4239] shadow-2xs transition-colors ${
               isTe ? 'font-te-sans' : 'font-ui'
             }`}
           >
-            <RotateCcw size={14} className="text-[#D8B467]" />
+            <RotateCcw size={14} className="text-[#C69749]" />
             <span>{copy.replayEntrance}</span>
           </button>
         </div>
@@ -81,7 +81,7 @@ export const CourtyardFooter: React.FC<CourtyardFooterProps> = ({
         <p
           className={`${
             isTe ? 'font-te-sans' : 'font-ui'
-          } text-[11px] text-[#FAF7F0]/45 mt-6`}
+          } text-[11px] text-[#536B65]/80 mt-6`}
         >
           {copy.closingLine}
         </p>

@@ -38,7 +38,7 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className={`min-h-screen bg-[#0B242B] text-[#17282E] flex flex-col relative overflow-x-clip ${
+      className={`min-h-screen bg-[#FCFBF8] text-[#223833] flex flex-col relative overflow-x-clip ${
         !isUnveiled ? 'h-[100dvh] overflow-hidden' : ''
       }`}
     >

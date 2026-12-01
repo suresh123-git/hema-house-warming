@@ -54,31 +54,31 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
     <section
       id="hero"
       aria-label="Sabhapathi Family House Warming Invitation Hero"
-      className="relative w-full bg-[#0B242B] text-[#FAF7F0] pt-20 sm:pt-24 overflow-hidden jali-grid-bg"
+      className="relative w-full bg-gradient-to-b from-[#E7F0EA] via-[#EEF4EF] to-[#E5EEE8] text-[#223833] pt-20 sm:pt-24 overflow-hidden jali-grid-bg"
     >
-      {/* Warm golden ambient glow behind the arch */}
+      {/* Soft sunlit golden ambient halo */}
       <div
-        className="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full opacity-25 blur-3xl"
+        className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full opacity-55 blur-3xl"
         style={{
-          background: 'radial-gradient(circle, #D98B28 0%, #D8B467 35%, transparent 72%)',
+          background: 'radial-gradient(circle, #FFF8E6 0%, #F5E6C4 45%, transparent 75%)',
         }}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-10 pb-14 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Center-Left / Masthead Typography & Live Countdown */}
+          {/* Masthead Typography & Live Countdown */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
             className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#123640]/90 border border-[#D8B467]/40 mb-5">
-              <LotusCrest className="w-4 h-4 text-[#D8B467]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-[#C69749]/45 shadow-xs mb-5">
+              <LotusCrest className="w-4 h-4 text-[#C69749]" />
               <span
                 className={`${
                   isTe ? 'font-te-sans' : 'font-ui'
-                } text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#E8C574]`}
+                } text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#2E5B4F]`}
               >
                 {copy.eyebrow}
               </span>
@@ -89,7 +89,7 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
                 isTe
                   ? 'font-te-serif text-3xl sm:text-5xl lg:text-6xl leading-[1.2]'
                   : 'font-editorial text-3xl sm:text-5xl lg:text-[58px] leading-[1.1]'
-              } font-semibold text-[#FAF7F0] tracking-tight`}
+              } font-semibold text-[#1F4239] tracking-tight`}
             >
               {copy.title.split('\n').map((line, i) => (
                 <React.Fragment key={i}>
@@ -102,24 +102,24 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
             <p
               className={`${
                 isTe ? 'font-te-sans text-base sm:text-lg' : 'font-ui text-sm sm:text-base'
-              } text-[#FAF7F0]/80 leading-relaxed mt-5 max-w-xl`}
+              } text-[#536B65] leading-relaxed mt-5 max-w-xl`}
             >
               {copy.subtitle}
             </p>
 
             {/* Hosts Banner Card */}
-            <div className="mt-6 w-full max-w-xl rounded-2xl bg-[#123640]/75 border border-[#D8B467]/35 px-5 py-4 backdrop-blur-sm">
+            <div className="mt-6 w-full max-w-xl rounded-2xl bg-white/85 border border-[#C69749]/45 px-5 py-4 backdrop-blur-sm shadow-[0_8px_24px_rgba(31,66,57,0.06)]">
               <p
                 className={`${
                   isTe ? 'font-te-sans' : 'font-ui'
-                } text-[11px] uppercase tracking-[0.2em] text-[#D8B467] font-semibold`}
+                } text-[11px] uppercase tracking-[0.2em] text-[#B85364] font-bold`}
               >
                 {copy.hostsIntro}
               </p>
               <p
                 className={`${
                   isTe ? 'font-te-serif text-lg sm:text-xl' : 'font-editorial text-lg sm:text-xl'
-                } text-[#FAF7F0] font-medium mt-1`}
+                } text-[#1F4239] font-semibold mt-1`}
               >
                 {copy.hostsNames}
               </p>
@@ -127,12 +127,12 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
 
             {/* Date & Lunch Badges */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mt-5">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF7F0]/10 border border-[#D8B467]/35 text-xs sm:text-sm font-medium text-[#FAF7F0]">
-                <Calendar size={15} className="text-[#D8B467]" />
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 border border-[#C69749]/45 text-xs sm:text-sm font-semibold text-[#1F4239] shadow-xs">
+                <Calendar size={15} className="text-[#C69749]" />
                 <span className={isTe ? 'font-te-sans' : 'font-ui'}>{copy.dateBadge}</span>
               </div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D98B28]/20 border border-[#D98B28]/50 text-xs sm:text-sm font-semibold text-[#F8D082]">
-                <Utensils size={15} className="text-[#F8D082]" />
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F9EFE2] border border-[#C69749]/60 text-xs sm:text-sm font-semibold text-[#8F6522] shadow-xs">
+                <Utensils size={15} className="text-[#C69749]" />
                 <span className={isTe ? 'font-te-sans' : 'font-ui'}>{copy.lunchBadge}</span>
               </div>
             </div>
@@ -142,17 +142,17 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
               <p
                 className={`${
                   isTe ? 'font-te-sans' : 'font-ui'
-                } text-[11px] uppercase tracking-[0.2em] text-[#E8C574]/85 mb-2.5`}
+                } text-[11px] uppercase tracking-[0.2em] text-[#2E5B4F] font-semibold mb-2.5`}
               >
                 {copy.countdownTitle}
               </p>
 
               {countdown.passed ? (
-                <div className="rounded-2xl bg-[#123640] border border-[#D8B467]/50 px-5 py-3 text-[#E8C574] font-semibold">
+                <div className="rounded-2xl bg-white/90 border border-[#C69749]/55 px-5 py-3 text-[#1F4239] font-semibold shadow-xs">
                   {copy.countdownStarted}
                 </div>
               ) : (
-                <div className="grid grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-4 gap-2 sm:gap-2.5">
                   {[
                     { value: countdown.days, label: copy.countdownUnits.days },
                     { value: countdown.hours, label: copy.countdownUnits.hours },
@@ -161,15 +161,15 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
                   ].map((unit) => (
                     <div
                       key={unit.label}
-                      className="rounded-xl bg-[#07181D]/85 border border-[#D8B467]/35 py-2.5 px-2 text-center shadow-inner"
+                      className="rounded-xl bg-white/90 border border-[#C69749]/45 py-2.5 px-2 text-center shadow-[0_6px_18px_rgba(31,66,57,0.06)]"
                     >
-                      <div className="font-crest text-xl sm:text-2xl font-bold text-[#E8C574] tabular-nums">
+                      <div className="font-crest text-xl sm:text-2xl font-bold text-[#1F4239] tabular-nums">
                         {String(unit.value).padStart(2, '0')}
                       </div>
                       <div
                         className={`${
                           isTe ? 'font-te-sans' : 'font-ui'
-                        } text-[10px] sm:text-[11px] text-[#FAF7F0]/70 uppercase tracking-wider mt-0.5`}
+                        } text-[10px] sm:text-[11px] text-[#536B65] uppercase tracking-wider mt-0.5`}
                       >
                         {unit.label}
                       </div>
@@ -183,12 +183,12 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
             <button
               type="button"
               onClick={scrollToJourney}
-              className={`mt-7 cursor-pointer inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#D8B467] hover:text-[#F8D082] transition-colors ${
+              className={`mt-7 cursor-pointer inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#2E5B4F] hover:text-[#1F4239] transition-colors ${
                 isTe ? 'font-te-sans' : 'font-ui'
               }`}
             >
               <span>{copy.scrollPrompt}</span>
-              <ArrowDown size={15} className="animate-bounce" />
+              <ArrowDown size={15} className="animate-bounce text-[#C69749]" />
             </button>
           </motion.div>
 
@@ -199,29 +199,28 @@ export const ArchHeroSection: React.FC<ArchHeroSectionProps> = ({ currentLang })
             transition={{ duration: 0.85, delay: 0.1 }}
             className="lg:col-span-5 flex flex-col items-center"
           >
-            <div className="relative w-full max-w-[290px] sm:max-w-[380px] lg:max-w-[400px] p-2.5 sm:p-3 arch-frame bg-gradient-to-b from-[#D8B467]/45 via-[#D8B467]/15 to-[#123640]/60 shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
-              <div className="overflow-hidden arch-frame border border-[#D8B467]/50 bg-[#07181D]">
+            <div className="relative w-full max-w-[290px] sm:max-w-[380px] lg:max-w-[400px] p-2.5 sm:p-3 arch-frame bg-gradient-to-b from-[#DFB96E]/55 via-white/75 to-[#D9E5DD]/80 shadow-[0_24px_60px_rgba(31,66,57,0.16)]">
+              <div className="overflow-hidden arch-frame border border-[#C69749]/65 bg-white">
                 <img
                   src="/assets/images/hero-courtyard.jpg"
                   alt="Sunlit South Indian courtyard with brass urlis, jasmine, and marigold flowers"
                   className="w-full aspect-[3/4] object-cover hover:scale-[1.03] transition-transform duration-700"
                 />
               </div>
-              {/* Floating Lotus Crest badge at arch base */}
-              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B242B] border border-[#D8B467] text-[#E8C574] shadow-lg">
-                <span className="font-crest text-[11px] tracking-[0.22em] uppercase whitespace-nowrap">
+              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#C69749] text-[#1F4239] shadow-md">
+                <span className="font-crest text-[11px] font-bold tracking-[0.22em] uppercase whitespace-nowrap">
                   04 • 12 • 2026
                 </span>
               </div>
             </div>
 
-            <KolamArchDivider className="text-[#D8B467] mt-9" />
+            <KolamArchDivider className="text-[#C69749] mt-9" />
           </motion.div>
         </div>
       </div>
 
-      {/* Scalloped Transition Edge into Ivory Silk Journey Section */}
-      <ScallopedBandEdge fill="#FAF7F0" />
+      {/* Scalloped Transition Edge into Pearl White Journey Section */}
+      <ScallopedBandEdge fill="#FCFBF8" />
     </section>
   );
 };

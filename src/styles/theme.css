@@ -16,16 +16,17 @@ body {
 }
 
 :root {
-  --peacock-deep: #0B242B;
-  --peacock-mid: #123640;
-  --peacock-soft: #1A4854;
-  --silk-ivory: #FAF7F0;
-  --sandstone: #EFE7D8;
-  --gold-antique: #D8B467;
-  --saffron-marigold: #D98B28;
-  --lotus-crimson: #A8384B;
-  --ink-slate: #17282E;
-  --ink-muted: #4B6268;
+  --celadon-mist: #EAF1EC;
+  --celadon-soft: #DFEAE3;
+  --pearl-white: #FCFBF8;
+  --champagne-sand: #F5EFE6;
+  --sage-deep: #1F4239;
+  --sage-mid: #2E5B4F;
+  --gold-champagne: #C69749;
+  --gold-bright: #DFB96E;
+  --lotus-rose: #B85364;
+  --ink-pine: #223833;
+  --ink-muted: #536B65;
 }
 
 .font-editorial {
@@ -61,26 +62,26 @@ body {
   border-radius: 12rem 12rem 1rem 1rem;
 }
 
-/* Kolam dotted geometric pattern for light parchment surfaces */
+/* Kolam dotted geometric pattern for pearl surfaces */
 .kolam-dot-bg {
-  background-image: radial-gradient(rgba(18, 54, 64, 0.1) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(46, 91, 79, 0.12) 1.2px, transparent 1.2px);
   background-size: 24px 24px;
 }
 
-/* Subtle architectural diamond-filigree line pattern (no checkerboard) */
+/* Subtle sunlit diamond-filigree line pattern */
 .jali-grid-bg {
   background-image:
     repeating-linear-gradient(
       45deg,
-      rgba(216, 180, 103, 0.06) 0px,
-      rgba(216, 180, 103, 0.06) 1px,
+      rgba(198, 151, 73, 0.08) 0px,
+      rgba(198, 151, 73, 0.08) 1px,
       transparent 1px,
       transparent 28px
     ),
     repeating-linear-gradient(
       -45deg,
-      rgba(216, 180, 103, 0.06) 0px,
-      rgba(216, 180, 103, 0.06) 1px,
+      rgba(198, 151, 73, 0.08) 0px,
+      rgba(198, 151, 73, 0.08) 1px,
       transparent 1px,
       transparent 28px
     );
@@ -90,15 +91,15 @@ body {
 @keyframes sacredFlame {
   0%, 100% {
     transform: scale(1) translateY(0);
-    filter: drop-shadow(0 0 10px rgba(217, 139, 40, 0.85));
+    filter: drop-shadow(0 0 8px rgba(217, 139, 40, 0.75));
   }
   35% {
     transform: scale(1.07, 1.1) translateY(-1px) rotate(1.5deg);
-    filter: drop-shadow(0 0 16px rgba(248, 196, 86, 0.95));
+    filter: drop-shadow(0 0 14px rgba(248, 196, 86, 0.95));
   }
   70% {
     transform: scale(0.96, 0.98) translateY(0.5px) rotate(-1.5deg);
-    filter: drop-shadow(0 0 8px rgba(217, 139, 40, 0.75));
+    filter: drop-shadow(0 0 6px rgba(217, 139, 40, 0.65));
   }
 }
 
@@ -114,10 +115,10 @@ body {
     opacity: 0;
   }
   18% {
-    opacity: 0.75;
+    opacity: 0.6;
   }
   75% {
-    opacity: 0.55;
+    opacity: 0.45;
   }
   100% {
     transform: translateY(-105vh) translateX(24px) scale(1.1);

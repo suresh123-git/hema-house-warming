@@ -44,7 +44,7 @@ export const GoldenEmbersEffect: React.FC = () => {
       {embers.map((ember) => (
         <span
           key={ember.id}
-          className="absolute -bottom-4 rounded-full bg-[#E8C574] animate-ember-rise"
+          className="absolute -bottom-4 rounded-full bg-[#C69749] animate-ember-rise"
           style={{
             left: ember.left,
             width: `${ember.size}px`,
@@ -52,7 +52,7 @@ export const GoldenEmbersEffect: React.FC = () => {
             animationDuration: ember.duration,
             animationDelay: ember.delay,
             opacity: ember.opacity,
-            boxShadow: '0 0 10px 2px rgba(217, 139, 40, 0.55)',
+            boxShadow: '0 0 10px 2px rgba(217, 139, 40, 0.38)',
           }}
         />
       ))}

@@ -72,9 +72,9 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
         <button
           type="button"
           onClick={() => jumpTo('hero')}
-          className="pointer-events-auto cursor-pointer flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[#0B242B]/85 backdrop-blur-md border border-[#D8B467]/40 text-[#FAF7F0] shadow-lg hover:border-[#D8B467] transition-all shrink-0"
+          className="pointer-events-auto cursor-pointer flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/88 backdrop-blur-md border border-[#C69749]/50 text-[#1F4239] shadow-[0_6px_20px_rgba(31,66,57,0.1)] hover:border-[#C69749] transition-all shrink-0"
         >
-          <LotusCrest className="w-4 h-4 sm:w-5 sm:h-5 text-[#D8B467]" />
+          <LotusCrest className="w-4 h-4 sm:w-5 sm:h-5 text-[#C69749]" />
           <span
             className={`${
               isTe ? 'font-te-serif text-xs sm:text-sm' : 'font-crest text-xs sm:text-sm'
@@ -85,9 +85,9 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
         </button>
 
         {/* Top-Right Language + Replay Utility Capsule */}
-        <div className="pointer-events-auto flex items-center gap-1 sm:gap-2 px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-full bg-[#0B242B]/85 backdrop-blur-md border border-[#D8B467]/40 shadow-lg shrink-0">
+        <div className="pointer-events-auto flex items-center gap-1 sm:gap-2 px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-full bg-white/88 backdrop-blur-md border border-[#C69749]/50 shadow-[0_6px_20px_rgba(31,66,57,0.1)] shrink-0">
           {/* 2-Language Segmented Pill: EN | తెలుగు */}
-          <div className="flex items-center bg-[#07181D]/90 p-0.5 rounded-full border border-[#D8B467]/25">
+          <div className="flex items-center bg-[#EAF1EC] p-0.5 rounded-full border border-[#C69749]/35">
             {(
               [
                 { code: 'en', label: 'EN', font: 'font-ui' },
@@ -100,8 +100,8 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
                 onClick={() => onLanguageChange(lang.code)}
                 className={`cursor-pointer px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all ${lang.font} ${
                   currentLang === lang.code
-                    ? 'bg-[#D8B467] text-[#0B242B]'
-                    : 'text-[#FAF7F0]/75 hover:text-[#FAF7F0]'
+                    ? 'bg-[#2E5B4F] text-[#FCFBF8] shadow-xs'
+                    : 'text-[#536B65] hover:text-[#1F4239]'
                 }`}
               >
                 {lang.label}
@@ -115,7 +115,7 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
             onClick={onReplayEntrance}
             title={navCopy.replay}
             aria-label={navCopy.replay}
-            className="cursor-pointer p-1.5 sm:p-2 rounded-full text-[#E8C574] hover:bg-[#123640] transition-colors"
+            className="cursor-pointer p-1.5 sm:p-2 rounded-full text-[#2E5B4F] hover:bg-[#EAF1EC] transition-colors"
           >
             <RotateCcw size={14} className="sm:w-[15px] sm:h-[15px]" />
           </button>
@@ -127,7 +127,7 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
         aria-label="Primary Section Navigation"
         className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[96vw]"
       >
-        <div className="flex items-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-2 py-1.5 rounded-full bg-[#0B242B]/90 backdrop-blur-xl border border-[#D8B467]/45 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+        <div className="flex items-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-2 py-1.5 rounded-full bg-white/90 backdrop-blur-xl border border-[#C69749]/50 shadow-[0_12px_36px_rgba(31,66,57,0.16)]">
           {dockItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -139,8 +139,8 @@ export const FloatingDockNav: React.FC<FloatingDockNavProps> = ({
                   isTe ? 'font-te-sans' : 'font-ui'
                 } ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#D8B467] to-[#E8C574] text-[#0B242B] shadow-sm'
-                    : 'text-[#FAF7F0]/75 hover:text-[#FAF7F0] hover:bg-[#123640]/80'
+                    ? 'bg-[#2E5B4F] text-[#FCFBF8] shadow-sm'
+                    : 'text-[#536B65] hover:text-[#1F4239] hover:bg-[#EAF1EC]'
                 }`}
               >
                 {item.icon}

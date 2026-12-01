@@ -24,7 +24,7 @@ export const BlessingPatrikaSection: React.FC<BlessingPatrikaSectionProps> = ({ 
       particleCount: 75,
       spread: 70,
       origin: { y: 0.65 },
-      colors: ['#D8B467', '#D98B28', '#A8384B', '#123640', '#FAF7F0'],
+      colors: ['#C69749', '#DFB96E', '#B85364', '#2E5B4F', '#FCFBF8'],
     });
   };
 
@@ -32,7 +32,7 @@ export const BlessingPatrikaSection: React.FC<BlessingPatrikaSectionProps> = ({ 
     <section
       id="blessings"
       aria-label="Invitation Letter and Blessings"
-      className="relative w-full bg-[#FAF7F0] text-[#17282E] py-16 sm:py-24 kolam-dot-bg overflow-hidden"
+      className="relative w-full bg-[#FCFBF8] text-[#223833] py-16 sm:py-24 kolam-dot-bg overflow-hidden"
     >
       <div className="max-w-4xl mx-auto px-5 sm:px-10">
         <motion.div
@@ -40,18 +40,18 @@ export const BlessingPatrikaSection: React.FC<BlessingPatrikaSectionProps> = ({ 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.65 }}
-          className="relative rounded-3xl bg-white/95 border-2 border-[#D8B467]/55 p-5 sm:p-12 md:p-14 text-center shadow-[0_22px_60px_rgba(11,36,43,0.09)]"
+          className="relative rounded-3xl bg-white border-2 border-[#C69749]/50 p-5 sm:p-12 md:p-14 text-center shadow-[0_22px_60px_rgba(31,66,57,0.08)]"
         >
           {/* Inner hairline gold patrika border */}
-          <div className="pointer-events-none absolute inset-2 sm:inset-3 rounded-2xl border border-[#123640]/15" />
+          <div className="pointer-events-none absolute inset-2 sm:inset-3 rounded-2xl border border-[#2E5B4F]/15" />
 
           <div className="relative z-10 flex flex-col items-center">
-            <LotusCrest className="w-11 h-11 text-[#A8384B] mb-3" />
+            <LotusCrest className="w-11 h-11 text-[#B85364] mb-3" />
 
             <p
               className={`${
                 isTe ? 'font-te-sans' : 'font-ui'
-              } text-xs font-bold uppercase tracking-[0.25em] text-[#A8384B] mb-2`}
+              } text-xs font-bold uppercase tracking-[0.25em] text-[#B85364] mb-2`}
             >
               {copy.eyebrow}
             </p>
@@ -59,19 +59,19 @@ export const BlessingPatrikaSection: React.FC<BlessingPatrikaSectionProps> = ({ 
             <h2
               className={`${
                 isTe ? 'font-te-serif text-3xl sm:text-5xl' : 'font-editorial text-3xl sm:text-5xl'
-              } font-semibold text-[#0B242B]`}
+              } font-semibold text-[#1F4239]`}
             >
               {copy.heading}
             </h2>
 
-            <KolamArchDivider className="text-[#D8B467] my-6" />
+            <KolamArchDivider className="text-[#C69749] my-6" />
 
             <blockquote
               className={`${
                 isTe
                   ? 'font-te-serif text-lg sm:text-2xl'
                   : 'font-editorial italic text-xl sm:text-2xl'
-              } text-[#123640] max-w-2xl leading-relaxed`}
+              } text-[#2E5B4F] max-w-2xl leading-relaxed`}
             >
               {copy.quote}
             </blockquote>
@@ -79,7 +79,7 @@ export const BlessingPatrikaSection: React.FC<BlessingPatrikaSectionProps> = ({ 
             <p
               className={`${
                 isTe ? 'font-te-sans text-sm sm:text-base' : 'font-ui text-sm sm:text-base'
-              } text-[#4B6268] max-w-xl leading-relaxed mt-5`}
+              } text-[#536B65] max-w-xl leading-relaxed mt-5`}
             >
               {copy.letterBody}
             </p>
@@ -89,7 +89,7 @@ export const BlessingPatrikaSection: React.FC<BlessingPatrikaSectionProps> = ({ 
               <p
                 className={`${
                   isTe ? 'font-te-sans' : 'font-ui'
-                } text-xs uppercase tracking-[0.2em] text-[#A8384B] font-semibold`}
+                } text-xs uppercase tracking-[0.2em] text-[#B85364] font-semibold`}
               >
                 {copy.signOffLabel}
               </p>
@@ -98,7 +98,7 @@ export const BlessingPatrikaSection: React.FC<BlessingPatrikaSectionProps> = ({ 
                   isTe
                     ? 'font-te-serif text-2xl sm:text-3xl font-bold mt-2'
                     : 'font-calligraphy text-3xl sm:text-5xl mt-1'
-                } text-[#0B242B]`}
+                } text-[#1F4239]`}
               >
                 {copy.hostSignature}
               </p>
@@ -109,17 +109,17 @@ export const BlessingPatrikaSection: React.FC<BlessingPatrikaSectionProps> = ({ 
               <button
                 type="button"
                 onClick={handleSendBlessings}
-                className={`cursor-pointer inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0B242B] via-[#123640] to-[#0B242B] hover:from-[#123640] hover:to-[#1A4854] text-[#E8C574] border border-[#D8B467] shadow-[0_10px_28px_rgba(11,36,43,0.22)] transition-all active:scale-95 text-xs sm:text-sm font-bold tracking-wide ${
+                className={`cursor-pointer inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#2E5B4F] hover:bg-[#1F4239] text-[#FCFBF8] border border-[#C69749]/60 shadow-[0_10px_28px_rgba(31,66,57,0.16)] transition-all active:scale-95 text-xs sm:text-sm font-semibold tracking-wide ${
                   isTe ? 'font-te-sans' : 'font-ui'
                 }`}
               >
-                <Sparkles size={16} />
+                <Sparkles size={16} className="text-[#DFB96E]" />
                 <span>{copy.blessingBtn}</span>
               </button>
 
               {hasBlessed && (
-                <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl sm:rounded-full bg-[#EFE7D8] text-[#0B242B] border border-[#D8B467]/60 text-xs sm:text-sm font-medium mt-1">
-                  <CheckCircle2 size={15} className="text-[#123640] shrink-0" />
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl sm:rounded-full bg-[#EAF1EC] text-[#1F4239] border border-[#C69749]/55 text-xs sm:text-sm font-medium mt-1">
+                  <CheckCircle2 size={15} className="text-[#2E5B4F] shrink-0" />
                   <span className={isTe ? 'font-te-sans' : 'font-ui'}>
                     {copy.blessingConfirmed} ({blessingCount} {copy.blessingCountLabel})
                   </span>
